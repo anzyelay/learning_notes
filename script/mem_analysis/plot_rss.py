@@ -3,6 +3,7 @@
 import csv
 from datetime import datetime
 from pathlib import Path
+import argparse
 
 import matplotlib.pyplot as plt
 
@@ -249,6 +250,12 @@ def plot_rss_png(csv_file, output_file):
 
 if __name__ == "__main__":
 
-    for csv_file in Path(CSV_FILE_DIR).glob("rss_*.csv"):
+    parse = argparse.ArgumentParser(
+        description="Plot RSS from CSV files"
+    )
+    parse.add_argument("csv_file_dir", type=str, help="Directory containing CSV files")
+    args = parse.parse_args()
+
+    for csv_file in Path(args.csv_file_dir).glob("rss_*.csv"):
         output_file = str(csv_file).replace(".csv", ".png")
         plot_rss_png(csv_file, output_file)
